@@ -103,7 +103,10 @@ app.use('/api/v1', apiRouter);
 
 // Serve built React frontend when running in unified production mode
 const clientDistPath = path.resolve(__dirname, '../../client/dist');
-if (config.isProduction && fs.existsSync(path.join(clientDistPath, 'index.html'))) {
+if (
+  (config.isProduction || process.env.RENDER === 'true' || Boolean(process.env.RAILWAY_ENVIRONMENT)) &&
+  fs.existsSync(path.join(clientDistPath, 'index.html'))
+) {
   app.use(express.static(clientDistPath));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
