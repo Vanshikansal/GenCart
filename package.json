@@ -1,0 +1,22 @@
+{
+  "name": "gencart-monorepo",
+  "version": "1.0.0",
+  "description": "GenCart - Production Multi-vendor E-Commerce Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"blue,green\" \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "build": "npm run install:all && npm run build:client",
+    "start": "npm --prefix server start",
+    "test:server": "npm --prefix server test",
+    "build:client": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
